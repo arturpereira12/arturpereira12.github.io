@@ -129,9 +129,12 @@ export default function Covers({children,reactTo}){
     history.replaceState(null,"",url);
   }
   return <div id="inicio" className={"al-front show-"+mode}>
-    <div className="show-modes" role="group" aria-label="Capa do álbum">
-      {Object.entries(options).map(([key,label])=><button key={key} onClick={()=>change(key)} aria-pressed={mode===key}>{label}</button>)}
-    </div>
+    <header className="album-header">
+      <a className="brand-mark" href="#inicio" aria-label="Artur Pereira · Início">ap.</a>
+      <div className="show-modes" role="group" aria-label="Capa do álbum">
+        {Object.entries(options).map(([key,label])=><button key={key} onClick={()=>change(key)} aria-pressed={mode===key}>{label}</button>)}
+      </div>
+    </header>
     <section id="sobre">
       {children}
       <div className="show-art">
