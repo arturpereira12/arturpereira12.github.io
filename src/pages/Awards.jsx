@@ -1,5 +1,5 @@
 import { Trophy, Medal, Award } from "lucide-react";
-const awards = [
+export const awards = [
   {
     title: "Maior nota de redação da Paraíba",
     source: "ENEM",

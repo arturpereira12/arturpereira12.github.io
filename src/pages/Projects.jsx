@@ -32,14 +32,14 @@ export default function Projects() {
                   <span key={t}>{t}</span>
                 ))}
               </div>
-              <a
+              {p.github && <a
                 className="text-link"
                 href={p.github}
                 target="_blank"
                 rel="noreferrer"
               >
                 Ver repositório <ArrowUpRight size={18} aria-hidden="true" />
-              </a>
+              </a>}
             </div>
           </article>
         ))}

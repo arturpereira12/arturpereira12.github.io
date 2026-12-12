@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Menu, X, Sun, Moon, ArrowUpRight, Download } from "lucide-react";
 import Home from "./pages/Home";
+import StyleLab from "./components/StyleLab";
 const links = [
   ["sobre", "Sobre"],
   ["trajetoria", "Experiência"],
@@ -125,6 +126,7 @@ export default function App() {
   }, [menu]);
   return (
     <>
+      <StyleLab />
       <a className="skip-link" href="#main">
         Pular para o conteúdo
       </a>

@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import Piano from "../components/Piano";
+import { PianoStudy } from "../components/StyleLab";
 import Awards from "./Awards";
 import Contact from "./Contact";
 import Experiences from "./Experiences";
@@ -38,6 +39,7 @@ export default function Home() {
             .
           </p>
         </div>
+        <PianoStudy />
         <Piano />
         <a href="#trajetoria" className="scroll-cue">
           Explore minha trajetória <span aria-hidden="true">↓</span>
@@ -79,6 +81,17 @@ export default function Home() {
             </div>
           </div>
           <div className="education education-secondary">
+            <svg width="0" height="0" className="unina-filter" aria-hidden="true">
+              <filter id="unina-blue-ink" colorInterpolationFilters="sRGB">
+                <feColorMatrix
+                  type="matrix"
+                  values="0 0 0 0 .16
+                          0 0 0 0 .39
+                          0 0 0 0 .60
+                          -5 0 5 0 -.03"
+                />
+              </filter>
+            </svg>
             <img
               width="44"
               height="44"
@@ -133,7 +146,7 @@ export default function Home() {
                   </h3>
                   <p>{p.category}</p>
                 </div>
-                <ArrowUpRight aria-hidden="true" />
+                {p.github && <ArrowUpRight aria-hidden="true" />}
               </div>
               <p className="preview-description">{p.description}</p>
               <div className="tags">

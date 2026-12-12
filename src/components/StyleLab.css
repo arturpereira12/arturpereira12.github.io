@@ -1,0 +1,89 @@
+
+/* A shared editorial type system keeps the comparison focused on art direction. */
+html[data-style] h1,html[data-style] h2,html[data-style] h3 {font-family:var(--site-font);font-weight:400}
+html[data-style] .piano-hero h1 {font-size:clamp(64px,10vw,142px);letter-spacing:-.065em;line-height:1.1}
+.style-lab {position:relative;z-index:30;padding:14px max(24px,calc((100vw - 1244px)/2));background:#f2f2ee;color:#222;border-bottom:1px solid #c9cac7;font:13px/1.4 var(--site-font)}
+.lab-heading,.lab-caption {display:flex;justify-content:space-between;gap:16px;align-items:center}
+.lab-heading>span {font-weight:700}.lab-heading small {font-weight:400;color:#60615e}
+.lab-heading button {border:0;background:none;color:inherit;font-size:12px;padding:6px}
+.lab-tabs {display:flex;gap:7px;overflow-x:auto;padding:12px 0}
+.lab-tabs button {flex-shrink:0;border:1px solid #a9aaa6;background:transparent;color:#333;padding:9px 18px;border-radius:3px;min-height:40px}
+.lab-tabs button[aria-pressed=true] {background:#252625;color:white;border-color:#252625}
+.lab-caption {font-size:11px;color:#555}.lab-caption small {font-size:10px}
+html[data-style] .site-header {position:relative;top:auto;background:transparent;backdrop-filter:none}
+html[data-style] .header-actions > .icon-button:not(.menu-toggle) {display:none}
+html[data-style] .piano-hero {overflow:hidden;padding-top:30px;padding-bottom:44px;min-height:0}
+html[data-style] .hero-introduction {position:relative;z-index:1}
+.piano-study {height:340px;max-width:900px;margin:-12px auto -16px;position:relative;pointer-events:none}
+.drawn-piano {height:100%;width:100%;stroke:currentColor;stroke-width:1.2;overflow:visible}
+.study-rays,.study-dimensions {display:none}.study-grid {opacity:.45}
+.study-dimensions text {stroke:none;fill:currentColor;font:11px var(--site-font)}
+.ascii-piano {display:none}
+html[data-style] .piano-scene {margin:10px auto 0;max-width:680px}
+html[data-style] .piano-keys {height:108px}
+html[data-style] .piano-fallboard {height:32px}
+html[data-style] .piano-message {font-size:11px;max-width:550px;margin-left:auto;margin-right:auto}
+html[data-style] .piano-instrument {transform:rotateX(15deg);border-radius:0}
+html[data-style] .page:not(.piano-hero) {position:relative}
+html[data-style] .project-visual {border:1px solid var(--line);border-radius:0}
+html[data-style] .navigation {background:var(--panel)}
+html[data-style] .section-kicker {color:var(--ink)}
+
+/* Wireframe: transparent surfaces and perspective assembled at entrance. */
+html[data-style=wireframe] {--bg:#0d1720!important;--ink:#d9f1fc!important;--muted:#a0bccb!important;--line:#365465!important;--panel:#142634!important;--white:#d9f1fc}
+html[data-style=wireframe] .piano-hero {background-image:linear-gradient(#93cfe70a 1px,transparent 1px),linear-gradient(90deg,#93cfe70a 1px,transparent 1px);background-size:48px 48px}
+html[data-style=wireframe] .study-body {transform-origin:center;transform:perspective(800px) rotateY(-13deg) rotateX(7deg)}
+html[data-style=wireframe] .lab-enter .study-body {animation:wire-build 1.8s ease both}
+html[data-style=wireframe] .piano-instrument,html[data-style=wireframe] .piano-fallboard,html[data-style=wireframe] .piano-front {background:transparent;border:1px solid #79b8d0;box-shadow:none;color:#d9f1fc}
+html[data-style=wireframe] .white-key {background:#122839;color:#b8dbed;border-color:#6ca1b5;box-shadow:none}
+html[data-style=wireframe] .black-key {background:#07131e;border:1px solid #9fd5e8;box-shadow:none}
+@keyframes wire-build {from {opacity:0;transform:perspective(800px) rotateY(50deg) rotateX(25deg);stroke-dasharray:20 80}to {opacity:1;stroke-dasharray:100 0}}
+
+/* ASCII: real text artwork, with a one-shot terminal reveal. */
+html[data-style=ascii] {--bg:#151613!important;--ink:#e0e7ce!important;--muted:#acb59a!important;--line:#535d45!important;--panel:#20241b!important;--white:#e0e7ce}
+html[data-style=ascii] .drawn-piano {display:none}
+html[data-style=ascii] .ascii-piano {display:block;white-space:pre;font:clamp(7px,1.3vw,14px)/1.18 var(--site-font);text-align:left;width:max-content;margin:35px auto 0;color:var(--ink)}
+html[data-style=ascii] .lab-enter .ascii-piano {animation:terminal-print 1.5s steps(18,end) both}
+html[data-style=ascii] .piano-study {height:320px}
+html[data-style=ascii] .tags span,html[data-style=ascii] .experience-date,html[data-style=ascii] .hero-overline {font-family:var(--site-font)}
+html[data-style=ascii] .piano-instrument,html[data-style=ascii] .piano-fallboard,html[data-style=ascii] .piano-front {background:transparent;border:1px dashed var(--ink);box-shadow:none;color:var(--ink)}
+html[data-style=ascii] .project-visual img {filter:grayscale(1) contrast(1.3)}
+@keyframes terminal-print {from {clip-path:inset(0 0 100% 0)}to {clip-path:inset(0)}}
+
+/* Halftone: a printed piano, screened imagery and a restrained red plate. */
+html[data-style=halftone] {--bg:#f2ede1!important;--ink:#24211d!important;--muted:#625c53!important;--line:#b7ae9d!important;--panel:#e7e0d2!important;--white:#f2ede1}
+html[data-style=halftone] .piano-lid {fill:url(#piano-dots);stroke-width:3}
+html[data-style=halftone] .study-body {stroke-width:2.2}
+html[data-style=halftone] .study-grid {display:none}
+html[data-style=halftone] .name-period {color:#a33725}
+html[data-style=halftone] .lab-enter .piano-study {animation:print-plate 1s ease both}
+html[data-style=halftone] .project-visual {position:relative;filter:grayscale(1) contrast(1.3)}
+html[data-style=halftone] .project-visual:after {content:'';position:absolute;inset:0;background:radial-gradient(#1c181655 .8px,transparent 1.1px);background-size:4px 4px;pointer-events:none}
+@keyframes print-plate {from {opacity:0;transform:translate(-10px,6px);filter:contrast(3)}to {opacity:1;transform:none;filter:none}}
+
+/* Blueprint: drafting grid, measurement guides and line drawing. */
+html[data-style=blueprint] {--bg:#113f92!important;--ink:#f0f5ff!important;--muted:#c2d6fa!important;--line:#678bd1!important;--panel:#194b9c!important;--white:#f0f5ff}
+html[data-style=blueprint] body {background-image:linear-gradient(#c7ddff12 1px,transparent 1px),linear-gradient(90deg,#c7ddff12 1px,transparent 1px);background-size:28px 28px}
+html[data-style=blueprint] .study-dimensions {display:block;opacity:.75;stroke-width:.7}
+html[data-style=blueprint] .lab-enter .study-body {stroke-dasharray:1600;animation:draft 2.3s ease both}
+html[data-style=blueprint] .piano-instrument,html[data-style=blueprint] .piano-fallboard,html[data-style=blueprint] .piano-front {background:transparent;border:1px solid #dbe9ff;box-shadow:none;color:var(--ink)}
+html[data-style=blueprint] .white-key {background:#1a4b9d;border-color:#e3edff;color:#e3edff;box-shadow:none}
+html[data-style=blueprint] .black-key {background:#0a2968;border:1px solid #dbe9ff;box-shadow:none}
+html[data-style=blueprint] .experience-date,html[data-style=blueprint] .tags {font-family:var(--site-font)}
+@keyframes draft {from {stroke-dashoffset:1600;opacity:.2}to {stroke-dashoffset:0;opacity:1}}
+
+/* Deco: symmetrical fan, brass contours, polished instrument. */
+html[data-style=deco] {--bg:#102d2b!important;--ink:#eddbaf!important;--muted:#c0bd9f!important;--line:#7d805c!important;--panel:#183b36!important;--white:#eddbaf}
+html[data-style=deco] .study-rays {display:block;stroke:#bd9b55;opacity:.24}
+html[data-style=deco] .piano-lid {fill:#102d2b;stroke:#e1bf75;stroke-width:2.5}
+html[data-style=deco] .study-grid {display:none}
+html[data-style=deco] .piano-hero {border:1px solid #ad935355;outline:1px solid #ad935333;outline-offset:-10px}
+html[data-style=deco] .piano-instrument {border:1px solid #c8a86b;background:#102624}
+html[data-style=deco] .piano-fallboard {background:#183b36;color:#eddbaf;border-color:#bc9d61}
+html[data-style=deco] .section-heading,html[data-style=deco] .page-heading {border-top:3px double #ad9353;padding-top:26px}
+html[data-style=deco] .lab-enter .study-rays {transform-origin:450px 390px;animation:deco-fan 1.5s ease both}
+@keyframes deco-fan {from {transform:scaleX(0);opacity:0}to {transform:scaleX(1);opacity:.24}}
+html[data-style] .white-key.pressed {background:#baa275;color:#151515;transform:translateY(3px)}
+html[data-style] .black-key.pressed {background:#baa275;transform:translateY(3px)}
+@media(max-width:720px){.style-lab{padding:12px 18px}.lab-heading small{display:none}.lab-caption{align-items:flex-start;flex-direction:column;gap:3px}.lab-tabs button{padding:8px 12px}.piano-study{height:230px;margin:0 auto}html[data-style=ascii] .piano-study{height:215px}html[data-style] .piano-hero h1{letter-spacing:-.06em}html[data-style] .piano-scene{max-width:100%}.ascii-piano{max-width:100%}html[data-style] .piano-keys{height:110px}}
+@media(prefers-reduced-motion:reduce){html[data-style] *,html[data-style] *:before,html[data-style] *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

@@ -49,8 +49,8 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['Poppins', 'system-ui', 'sans-serif'],
-        mono: ['Poppins', 'Space Mono', 'Courier New', 'monospace'],
+        sans: ['var(--site-font)'],
+        mono: ['var(--site-font)'],
       },
       animation: {
         'fade-in': 'fadeIn 0.5s ease-in-out',

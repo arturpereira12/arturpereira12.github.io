@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480">
+<defs>
+ <pattern id="birds" width="64" height="36" patternUnits="userSpaceOnUse"><path d="M8 8Q24 8 32 21Q40 8 56 8" fill="none" stroke="#123e62" stroke-width="5"/></pattern>
+ <path id="wave" d="M-20 0Q40-38 100 0T220 0T340 0T460 0T580 0T700 0T820 0V190H-20Z"/>
+</defs>
+<rect width="720" height="480" fill="#a1e5e7"/>
+<circle cx="472" cy="184" r="132" fill="#ffcb57"/>
+<g fill="#fff7dd"><path d="M0 177H278Q249 141 209 151Q178 84 125 130Q78 106 53 152H0M551 208H720V167Q672 153 654 175Q620 159 601 188Z"/></g>
+<path fill="url(#birds)" d="M66 36h184v35H66zm64 36h120v35H130z"/>
+<path fill="#fff9db" opacity=".78" d="m336 126 384-78v133Z"/>
+<path fill="#16858a" d="M0 290H720V480H0Z"/>
+<path fill="#103a59" d="M0 378 111 305 225 298 280 264 410 280 518 387H0Z"/>
+<path fill="#fffbdf" d="M289 153H363L390 306H262Z"/>
+<path fill="#f25836" d="M282 192H370L377 232H275ZM268 270H384L390 306H262ZM272 99 326 63 380 99Z"/>
+<path fill="#113858" d="M294 99H358V151H294ZM276 145H376V160H276ZM315 246H337V306H315Z"/>
+<path fill="#ffe083" d="M302 106H322V140H302ZM330 106H350V140H330Z"/>
+<use href="#wave" y="352" fill="#33bdb3"/><use href="#wave" y="389" fill="#f9f4d6"/><use href="#wave" y="400" fill="#146885"/><use href="#wave" y="444" fill="#123d62"/>
+</svg>

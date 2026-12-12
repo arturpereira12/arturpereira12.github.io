@@ -1,9 +1,10 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap");
+@import "@fontsource-variable/outfit";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 :root {
-  font-family: "DM Sans", sans-serif;
+  --site-font: "Outfit Variable", sans-serif;
+  font-family: var(--site-font);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
@@ -32,7 +33,7 @@ p {
 h1,
 h2,
 h3 {
-  font-family: "Outfit", sans-serif;
+  font-family: var(--site-font);
   font-weight: 500;
 }
 p {
@@ -90,7 +91,7 @@ button:focus-visible {
   font-weight: 600;
 }
 .brand-mark {
-  font-family: "Outfit", sans-serif;
+  font-family: var(--site-font);
   font-weight: 600;
   letter-spacing: -3px;
 }
@@ -391,7 +392,7 @@ h2 {
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   font-size: clamp(16px, 2.7vw, 32px);
-  font-family: "Outfit", sans-serif;
+  font-family: var(--site-font);
 }
 .email-link span {
   overflow-wrap: anywhere;
@@ -719,7 +720,7 @@ button:focus-visible {
   position: relative;
   color: #a8a9a5;
   border-top: 1px solid #555;
-  font-family: Georgia, serif;
+  font-family: var(--site-font);
   font-size: 12px;
   letter-spacing: 2px;
   box-shadow: inset 0 -2px 0 #090909;
@@ -877,7 +878,7 @@ button:focus-visible {
   letter-spacing: -0.7px;
 }
 .experience-role {
-  font-family: "Outfit", sans-serif;
+  font-family: var(--site-font);
   color: var(--ink);
   font-size: 18px;
   margin-bottom: 18px;
@@ -1359,7 +1360,7 @@ button:focus-visible {
   display: flex;
   align-items: baseline;
   justify-content: center;
-  font-family: "Outfit", sans-serif;
+  font-family: var(--site-font);
   font-size: clamp(45px, 8vw, 100px);
   font-weight: 400;
   letter-spacing: -0.05em;
@@ -1748,7 +1749,7 @@ html {
   z-index: 1;
 }
 .nav-notes > span {
-  font-family: Georgia, serif;
+  font-family: var(--site-font);
   font-size: 16px;
   line-height: 1;
   opacity: 0;
@@ -2013,7 +2014,10 @@ html {
 .education-secondary img {
   flex: 0 0 44px;
   height: 44px;
-  filter: none;
+  filter: url(#unina-blue-ink);
+}
+.unina-filter {
+  position: absolute;
 }
 
 /* Mail remains a direct link; copying is a separate, explicit action. */
@@ -2044,8 +2048,7 @@ html {
   background: var(--panel);
   color: var(--ink);
   font:
-    600 12px/1 "DM Sans",
-    sans-serif;
+    600 12px/1 var(--site-font);
   cursor: pointer;
 }
 .email-copy:hover {

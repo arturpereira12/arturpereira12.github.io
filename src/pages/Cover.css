@@ -1,0 +1,67 @@
+.style-lab .lab-tabs {flex-wrap:wrap;padding:6px 0}
+.style-lab .lab-tabs button {padding:6px 12px;min-height:36px}
+.edition-mare {--bg:#caf5f1;--ink:#133ea8;--line:#699db5}
+.new-cover {min-height:calc(100svh - 130px);display:flex;flex-direction:column}
+.ds-site .new-cover nav {justify-content:center;flex-wrap:wrap;gap:6px 24px;padding:22px 10px}
+.cover-stage {display:flex;align-items:center;justify-content:space-between;flex:1;padding:4vw 8vw 6vw;gap:4vw}
+html[data-style] .new-cover h1 {font:400 12vw/.84 var(--site-font);letter-spacing:-.055em}
+.new-cover .cover-copy p {max-width:38ch;font-size:clamp(16px,1.45vw,22px);line-height:1.45;margin:28px 0 16px}
+.cover-copy a {text-decoration:underline;text-underline-offset:4px}
+.cover-art {display:grid;justify-items:center;gap:24px;flex:none;color:inherit}
+.cover-action {font-size:15px;font-weight:700}
+.edition-mare .cover-stage {flex-direction:column;text-align:center;padding:3vw 0 0;gap:12px}
+.edition-mare .cover-copy p {margin:20px auto 12px;padding:0 12px;max-width:46ch}
+.edition-mare .cover-art {position:relative;width:100%;gap:0}
+.cover-art svg {position:relative;width:100%;height:clamp(220px,21vw,370px)}
+.sea-sun {position:absolute;top:44%;translate:-50% -50%;width:clamp(120px,16vw,275px);aspect-ratio:1;border-radius:50%;background:#ff7248}
+.edition-mare .cover-action {position:absolute;bottom:9%;background:#caf5f1;padding:9px 20px;border-radius:40px}
+@media(prefers-reduced-motion:no-preference){
+  .sea-sun {transition:left .5s}
+}
+@media(max-width:740px){
+  .style-lab .lab-tabs {display:grid;grid-template-columns:repeat(3,1fr)}
+  .style-lab .lab-tabs button {padding:4px;font-size:12px}
+  .ds-site .new-cover nav {gap:6px 12px;padding:15px 8px}
+  .ds-site .new-cover nav a {font-size:12px}
+  .cover-stage,.edition-mare .cover-stage {flex-direction:column;text-align:center;padding:24px 0 32px;gap:28px;justify-content:center}
+  .new-cover {min-height:calc(100svh - 150px)}
+  .edition-mare .cover-stage {padding:5svh 0 0;justify-content:space-between}
+  .cover-art svg {height:clamp(210px,33svh,320px)}
+  html[data-style] .new-cover h1 {font-size:20vw;line-height:.89}
+  .new-cover .cover-copy p {margin:18px auto 12px;padding:0 18px}
+  .cover-art {gap:16px}
+}html[data-style] .edition-mare :is(h2,h3) {font-family:var(--site-font);font-weight:700;letter-spacing:-.045em}
+.sea-log,.sea-land {display:grid;grid-template-columns:1fr 1fr;gap:7vw;padding:0 7vw}
+.sea-log {background:linear-gradient(#133ea8,#081e57);color:#caf5f1;--line:#7999df}
+.sea-window {position:sticky;top:0;align-self:start;height:100svh;display:grid;align-content:center;justify-items:center;gap:22px}
+.sea-window .ds-project-image {width:min(38vw,60svh);height:auto;aspect-ratio:1;border:9px solid #caf5f1;border-radius:50%;background:#f1faff}
+.sea-window .tiles img {object-fit:cover}
+.sea-index {display:flex;gap:10px}
+.sea-index a {display:grid;place-items:center;border:1px solid;border-radius:50%;width:44px;height:44px}
+.sea-index a[aria-current] {background:#caf5f1;color:#133ea8}
+.sea-log article {display:flex;flex-direction:column;align-items:start;justify-content:center;min-height:90svh;padding:6vh 0}
+.sea-log article h3 {font-size:clamp(36px,5vw,82px);margin-bottom:24px}
+.sea-land {align-items:center;padding-block:9vw}
+.sea-land>* {min-width:0}
+.sea-land h2,.sea-path h2 {margin-bottom:25px}
+.sea-path {padding:5vw 7vw}
+.sea-path details {border-top:1px solid;padding:16px 0}
+.sea-path summary {cursor:pointer;font-size:clamp(18px,2vw,32px)}
+.sea-path summary small {display:inline-block;width:22vw}
+.sea-path details b {display:block;margin:18px 0}
+.sea-path .ds-awards {display:grid;grid-template-columns:repeat(3,1fr);gap:4vw}
+.edition-mare #contato {background:#ff966f;color:#09266b}
+@media(max-width:760px){
+  .sea-log,.sea-land,.sea-path .ds-awards {grid-template-columns:100%;gap:28px}
+  .sea-log {display:block}
+  .sea-window {height:38svh;gap:8px;background:#133ea8;z-index:2;margin:0 -7vw}
+  .sea-log {background:#133ea8}
+  .sea-window .ds-project-image {width:min(60vw,27svh);border-width:4px}
+  .sea-log article {min-height:65svh;scroll-margin-top:38svh;padding:22px 0 44px}
+  .sea-path summary small {display:block;width:auto}
+  .sea-path,.sea-land {padding-block:44px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .sea-window .ds-project-image {animation:surface .48s ease-out}
+  @keyframes surface {from{transform:translateY(35px) rotate(-12deg);opacity:.3}}
+}

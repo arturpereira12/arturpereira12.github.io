@@ -43,9 +43,19 @@ export const experiences = [
 ];
 export const projects = [
   {
+    title: "Azulejos de São Francisco",
+    category: "Visão computacional e patrimônio cultural",
+    image: "azulejos.svg",
+    className: "tiles",
+    tags: ["Python", "PyTorch", "U-Net"],
+    description:
+      "Estudo como identificar perdas nos painéis de azulejos do Centro Cultural São Francisco, em João Pessoa. Combino revisão humana e visão computacional para testar preenchimentos digitais. Cada reconstrução é uma hipótese sobre o desenho original.",
+    note: "Pesquisa em andamento · Ilustração autoral",
+  },
+  {
     title: "GuardAzul",
     category: "Tecnologia para proteção costeira",
-    image: "Login(1).png",
+    image: "guardazul.svg",
     className: "ocean",
     tags: ["React Native", "FastAPI", "Google Vision", "Gemini"],
     github: "https://github.com/luigischmitt/GuardAzul",
@@ -56,7 +66,7 @@ export const projects = [
   {
     title: "Gestar",
     category: "Inteligência artificial na educação",
-    image: "logo_gestar_vertical_HD.png",
+    image: "gestar.svg",
     className: "school",
     tags: ["Next.js", "TypeScript", "OpenAI API"],
     github: "https://github.com/josevitorrodriguess/hackathon_devsImpacto",
@@ -67,7 +77,7 @@ export const projects = [
   {
     title: "Simulador do Brasileirão",
     category: "Engenharia de software em campo",
-    image: "brasileirao-adr.png",
+    image: "brasileirao.svg",
     className: "football",
     tags: ["Java", "Spring Boot"],
     github: "https://github.com/arturpereira12/poo_brasileirao",
@@ -76,3 +86,4 @@ export const projects = [
     note: "Projeto de programação orientada a objetos",
   },
 ];
+

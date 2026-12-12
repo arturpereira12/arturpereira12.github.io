@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480">
+ <defs>
+  <g id="petal">
+   <path fill="#254c91" d="M0 0Q18-23 6-39L0-52 -6-39Q-18-23 0 0M0-8Q-8-25 0-38Q8-25 0-8"/>
+   <path fill="#699dd2" d="M13-14Q15-44 47-47Q44-15 13-14"/>
+   <path fill="none" stroke="#193c77" stroke-width="3" d="M0-54Q26-53 23-36T39-32Q39-41 32-37M10-10L52-52"/>
+   <circle cx="55" cy="-55" r="8" fill="#153878"/>
+  </g>
+  <pattern id="tile" width="120" height="120" patternUnits="userSpaceOnUse">
+   <rect width="120" height="120" fill="#f9faf1" stroke="#92a3b6" stroke-width="3"/>
+   <g transform="translate(60 60)">
+    <use href="#petal"/><use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(270)"/>
+    <circle r="12" fill="#163b78"/><circle r="6" fill="#e8bb60"/>
+   </g>
+  </pattern>
+ </defs>
+ <rect width="720" height="480" fill="url(#tile)"/>
+</svg>
