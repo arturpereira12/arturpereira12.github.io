@@ -137,3 +137,20 @@ html .al-book h1 {font-size:min(12vw,184px);line-height:.8;transform:rotate(-4de
   .al-book footer .al-links {justify-content:space-between;gap:2px}
   .al-links a:nth-child(3),.al-links a:last-child {margin-left:0}
 }
+
+/* Cool, restrained colors tie the album to the research portfolio. */
+.al-book {--ink:#192f45;--muted:#425c70;--paper:#f7f9f8;background:#e5edf0}
+html .al-book h1 {transform:none;line-height:.95;margin:0 0 28px;letter-spacing:-.055em;font-weight:600}
+.al-front,.al-prizes {background-image:linear-gradient(#345d7510 1px,transparent 1px),linear-gradient(90deg,#345d7510 1px,transparent 1px)}
+.al-history {background:#c8d9dd}
+.al-pages .al-sheet::before {background:#7999aa99}
+.al-projects,.al-book footer {background:#192f45}
+.al-projects figure {color:#192f45}
+.al-book .al-prizes {background-color:#dce7e9}
+.al-address button,.al-links a:is(:focus-visible,:hover) {color:#a9d5e6}
+.al-envelope {background:#52798e;color:#192f45}
+.al-envelope::before {background:#9bbdc9}
+.al-envelope::after,.al-envelope[data-open=true] .al-seal {background:#cbdfe3}
+.al-seal span {background:#274c63;color:#fff;box-shadow:0 3px 0 #18394e,inset 0 0 0 5px #3b6a80,inset 0 0 0 7px #274c63}
+.al-intro nav {display:none}
+@media(max-width:760px){html .al-book h1 {font-size:clamp(56px,14vw,100px);line-height:.98}.al-intro h1 br {display:block}}

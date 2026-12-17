@@ -13,8 +13,7 @@ const selector="#trajetoria,#folha-2,#folha-4,#projetos,#obra-1,#obra-3,#conquis
 const melody=[60,64,67,72,71,67,64,62,65,69,67,64,60];
 const clamp=(n,min,max)=>Math.max(min,Math.min(n,max));
 
-export default function MiniArtur({reaction}) {
-  const [lang,setLang]=useState(()=>Math.max(0,languages.indexOf(localStorage.getItem("mini-language"))));
+export default function MiniArtur({reaction,lang,setLang,t}) {
   const [line,setLine]=useState("hello");
   const [flamengo,setFlamengo]=useState(false);
   const pool=useRef([]), napoliIndex=useRef(0);
@@ -76,7 +75,7 @@ export default function MiniArtur({reaction}) {
       move(b.right-a.width,b.top-a.height-5);
       play();
     } else if(lang===1 && !flamengo){
-      say({1:napoli[napoliIndex.current++%napoli.length]});
+      say(napoli[napoliIndex.current++%napoli.length]);
     } else say(flamengo?"obra-3":lines[taps.current++%lines.length]);
   }
   useEffect(()=>{
@@ -121,7 +120,7 @@ export default function MiniArtur({reaction}) {
   const right=pos && pos.left+box.current?.offsetWidth/2>innerWidth/2;
   return <aside ref={box} className="mini-artur" style={pos||undefined} data-flamengo={flamengo} data-placed={!!pos} data-pose={pose} data-right={!!right} aria-label="Mini Artur">
     {line && <span className="mini-bubble" role="status" lang={languages[lang]}>{(typeof line==="string"?speech[line]:line)[lang]}</span>}
-    <button className="mini-drag" aria-label="Mini Artur. Arraste ou mova com as setas. Toque para conversar." onPointerDown={e=>{
+    <button className="mini-drag" aria-label={t.avatar} onPointerDown={e=>{
       stop();
       const rect=box.current.getBoundingClientRect();
       drag.current={x:e.clientX-rect.left,y:e.clientY-rect.top};
@@ -140,7 +139,7 @@ export default function MiniArtur({reaction}) {
     }} onClick={e=>{if(!e.detail)release()}}>
       <Portrait flamengo={flamengo} language={lang} pose={pose}/>
     </button>
-    <button className="mini-lang" aria-label="Trocar idioma do avatar entre português, italiano e inglês" title="Português · Italiano · English" onClick={()=>{
+    <button className="mini-lang" aria-label={t.language} title="Português · Italiano · English" onClick={()=>{
       const next=(lang+1)%3;
       localStorage.setItem("mini-language",languages[next]);
       setLang(next);

@@ -28,7 +28,7 @@ const scenes = [
 ].map(([name,title,wide])=>({title,wide,image:(name==="claustro"?"":"album/")+name+".jpg"}));
 const stageScenes=scenes.slice(0,4);
 
-function Stage({index,select,reactTo}) {
+function Stage({index,select,reactTo,t}) {
   const engine = useRef();
   const timers = useRef([]);
   const [silent,setSilent] = useState(false);
@@ -51,34 +51,34 @@ function Stage({index,select,reactTo}) {
     timers.current[i]=setTimeout(()=>piano.noteOff(note),850);
   }
   return <div className="show-stage">
-    <div className="show-arch"><img key={index} alt={stageScenes[index].title} src={base+stageScenes[index].image}/></div>
+    <div className="show-arch"><img key={index} alt={t.scenes[index]} src={base+stageScenes[index].image}/></div>
     <div className="show-keys">{stageScenes.map((p,i)=>
-      <button key={p.title} aria-label={["Dó","Mi","Sol","Dó agudo"][i]+" — "+p.title} aria-pressed={i===index} onClick={()=>strike(i)}>{["Dó","Mi","Sol","Dó"][i]}</button>)}</div>
-    <small>{silent?"Escolha uma tecla para mudar a cena":"Desafio musical · toque Dó, Mi, Sol e Dó, da esquerda para a direita"}</small>
+      <button key={p.title} aria-label={t.notesFull[i]+" — "+t.scenes[i]} aria-pressed={i===index} onClick={()=>strike(i)}>{t.notes[i]}</button>)}</div>
+    <small>{silent?t.silent:t.challenge}</small>
   </div>;
 }
 
-function Puzzle({index,select,reactTo}) {
+function Puzzle({index,select,reactTo,t}) {
   const [turns,setTurns]=useState([0,1,0,0,3,0]);
-  const {wide,image,title}=scenes[index];
+  const {wide,image}=scenes[index];
   const cols=wide?3:2;
   const solved=turns.every(t=>t%4===0);
   useEffect(()=>{
     if(solved) reactTo({line:"puzzle",win:true});
   },[solved,reactTo]);
   return <div className="show-puzzle">
-    <div className="show-grid" data-portrait={!wide} aria-label={title}>{turns.map((t,i)=>
-      <button key={i} aria-label={'Girar peça '+(i+1)+', '+(t%4*90)+' graus'} onClick={()=>setTurns(turns.map((v,j)=>i===j?v+1:v))}>
-        <span style={{transform:'rotate('+t*90+'deg)'}}>
+    <div className="show-grid" data-portrait={!wide} aria-label={t.scenes[index]}>{turns.map((turn,i)=>
+      <button key={i} aria-label={t.rotatePiece(i+1, turn%4*90)} onClick={()=>setTurns(turns.map((v,j)=>i===j?v+1:v))}>
+        <span style={{transform:'rotate('+turn*90+'deg)'}}>
           <img alt="" src={base+image} style={{width:cols*100+'%',height:600/cols+'%',left:-(i%cols)*100+'%',top:-Math.floor(i/cols)*100+'%'}}/>
         </span>
       </button>)}</div>
-    <small role="status">{solved?'Você montou a cena!':'Toque nas peças para girar e montar a cena.'}</small>
-    <button className="show-next" onClick={()=>{select((index+1)%scenes.length);setTurns([3,0,1,0,0,2]);}}>Outra cena ({index+1}/{scenes.length}) ↻</button>
+    <small role="status">{solved?t.solved:t.puzzle}</small>
+    <button className="show-next" onClick={()=>{select((index+1)%scenes.length);setTurns([3,0,1,0,0,2]);}}>{t.next} ({index+1}/{scenes.length}) ↻</button>
   </div>;
 }
 
-function Cards({index,select,reactTo}){
+function Cards({index,select,reactTo,t}){
   const start=useRef(null);
   const [dx,move]=useState(0);
   const seen = useRef(new Set([index]));
@@ -92,7 +92,7 @@ function Cards({index,select,reactTo}){
     select(next);
   }
   return <div className="show-deck">
-    <button className="show-pile" aria-label={"Virar carta — "+scenes[index].title} data-portrait={!scenes[index].wide} onPointerDown={e=>{
+    <button className="show-pile" aria-label={t.turnCard+" — "+t.scenes[index]} data-portrait={!scenes[index].wide} onPointerDown={e=>{
       start.current=e.clientX;
       e.currentTarget.setPointerCapture(e.pointerId);
     }} onPointerMove={e=>{if(start.current!==null)move(e.clientX-start.current)}}
@@ -105,15 +105,15 @@ function Cards({index,select,reactTo}){
         const layer=(i-index+scenes.length)%scenes.length;
         if (layer>=4) return null;
         return <span className="show-card" key={p.image} style={{zIndex:4-layer,transform:layer?'rotate('+(layer*5)+'deg) translateY(-3%)':'translateX('+dx+'px) rotate('+(-6+dx/14)+'deg)'}}>
-          <img draggable="false" alt={p.title} src={base+p.image}/>
+          <img draggable="false" alt={t.scenes[i]} src={base+p.image}/>
         </span>
       })}
     </button>
-    <small>Arraste ou toque para virar · {index+1}/{scenes.length}</small>
+    <small>{t.flip} · {index+1}/{scenes.length}</small>
   </div>
 }
 
-export default function Covers({children,reactTo}){
+export default function Covers({children,reactTo,chapters,t}){
   const initial=new URLSearchParams(location.search).get("capa");
   const [mode,setMode]=useState(Object.hasOwn(options,initial)?initial:"cartas");
   const [index,select]=useState(mode==="mosaico"?1:0);
@@ -130,15 +130,16 @@ export default function Covers({children,reactTo}){
   }
   return <div id="inicio" className={"al-front show-"+mode}>
     <header className="album-header">
-      <a className="brand-mark" href="#inicio" aria-label="Artur Pereira · Início">ap.</a>
-      <div className="show-modes" role="group" aria-label="Capa do álbum">
-        {Object.entries(options).map(([key,label])=><button key={key} onClick={()=>change(key)} aria-pressed={mode===key}>{label}</button>)}
-      </div>
+      <a className="brand-mark" href="#inicio" aria-label={"Artur Pereira · "+t.top}>ap.</a>
+      <nav className="album-nav" aria-label={t.navigation}>{chapters.map(([id], i)=><a key={id} href={"#"+id}>{t.chapters[i]}</a>)}</nav>
     </header>
     <section id="sobre">
       {children}
       <div className="show-art">
-        <Scene reactTo={reactTo} index={index} select={select}/>
+      <div className="show-modes" role="group" aria-label={t.cover}>
+        {Object.entries(options).map(([key], i)=><button key={key} onClick={()=>change(key)} aria-pressed={mode===key}>{t.modes[i]}</button>)}
+      </div>
+        <Scene reactTo={reactTo} index={index} select={select} t={t}/>
 
       </div>
     </section>

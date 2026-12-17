@@ -33,14 +33,14 @@ function PianoTop() {
   </svg>;
 }
 
-export default function AlbumLinks(){
-  return <nav className="al-links" aria-label="Redes, currículos e início">
+export default function AlbumLinks({t}){
+  return <nav className="al-links" aria-label={t.social}>
     {["LinkedIn","GitHub"].map(name=>
       <a key={name} href={"https://"+name.toLowerCase()+".com/"+(name==="LinkedIn"?"in/":"")+"arturpereira12"} aria-label={name} title={name}>
         <span aria-hidden="true" style={{maskImage:"url("+base+name.toLowerCase()+".svg)"}}/>
       </a>)}
-    <a href={base+"Artur-Pereira-CV-PTBR.pdf"} download aria-label="Baixar currículo em português" title="Currículo em português"><Resume/></a>
-    <a href={base+"Artur-Pereira-CV-EN.pdf"} download aria-label="Baixar currículo em inglês" title="Currículo em inglês"><Resume english/></a>
-    <a href="#inicio" aria-label="Voltar ao começo" title="Voltar ao começo"><PianoTop/></a>
+    <a href={base+"Artur-Pereira-CV-PTBR.pdf"} download aria-label={t.cvPt} title={t.cvPt}><Resume/></a>
+    <a href={base+"Artur-Pereira-CV-EN.pdf"} download aria-label={t.cvEn} title={t.cvEn}><Resume english/></a>
+    <a href="#inicio" aria-label={t.top} title={t.top}><PianoTop/></a>
   </nav>;
 }

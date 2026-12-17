@@ -2,37 +2,37 @@ import { useState } from "react";
 
 const email = "arturguedespereira@gmail.com";
 
-export default function Letter() {
+export default function Letter({t}) {
   const [open, setOpen] = useState(false);
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState("");
   async function copy() {
     try {
       await navigator.clipboard.writeText(email);
-      setStatus("Endereço copiado");
+      setStatus(t.copied);
     } catch {
-      setStatus("Selecione o endereço acima para copiar.");
+      setStatus(t.copyError);
     }
   }
-  const draft = "mailto:" + email + "?subject=" + encodeURIComponent("Oi, Artur!") + "&body=" + encodeURIComponent(message);
+  const draft = "mailto:" + email + "?subject=" + encodeURIComponent(t.subject) + "&body=" + encodeURIComponent(message);
   return (
     <section className="al-post">
       <div className="al-address">
-        <h2>Me escreve?</h2>
+        <h2>{t.write}</h2>
         <a href={"mailto:"+email}>{email}</a>
-        <button onClick={copy}>Copiar e-mail</button>
+        <button onClick={copy}>{t.copy}</button>
         <span role="status">{status}</span>
       </div>
       <div className="al-envelope" data-open={open}>
         <button className="al-seal" aria-controls="al-letter" aria-expanded={open} onClick={()=>setOpen(!open)}>
           <span aria-hidden="true">ap.</span>
-          {open?"Fechar carta":"Abrir carta"}
+          {open?t.close:t.open}
         </button>
         <div id="al-letter" hidden={!open}>
-          <label htmlFor="al-message">Para Artur, em João Pessoa</label>
+          <label htmlFor="al-message">{t.toArtur}</label>
           <textarea id="al-message" value={message} onChange={e=>setMessage(e.target.value)}
-            placeholder="Oi, Artur! Queria conversar sobre…" rows={4}/>
-          <a href={draft}>Abrir no meu e-mail ↗</a>
+            placeholder={t.placeholder} rows={4}/>
+          <a href={draft}>{t.mail} ↗</a>
         </div>
       </div>
     </section>

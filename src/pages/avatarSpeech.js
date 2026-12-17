@@ -27,14 +27,14 @@ export const speech = {
 
 // https://sscnapoli.it/il-club
 export const napoli=[
-  "Nel 1987 il Napoli vinse il suo primo scudetto con Maradona!",
-  "Nel 1989 il Napoli alzò la Coppa UEFA!",
-  "Il secondo scudetto del Napoli arrivò nel 1990.",
-  "Tra il secondo e il terzo scudetto del Napoli sono passati 33 anni!",
-  "Nel 2025 il Napoli ha conquistato il quarto scudetto!",
-  "Il dieci sulla mia maglia? Un omaggio a Diego!",
-  "Lo stadio del Napoli porta il nome di Diego Armando Maradona.",
-  "Se mi porti al Maradona, prometto di cantare per novanta minuti!",
-  "Il mio colore preferito? L’azzurro del Napoli, ovviamente!",
-  "Un altro clic e parto con un coro da curva. Forza Napoli!",
+  ["Em 1987, o Napoli conquistou seu primeiro título italiano com Maradona!", "Nel 1987 il Napoli vinse il suo primo scudetto con Maradona!", "In 1987, Napoli won their first league title with Maradona!"],
+  ["Em 1989, o Napoli levantou a Copa da UEFA!", "Nel 1989 il Napoli alzò la Coppa UEFA!", "In 1989, Napoli lifted the UEFA Cup!"],
+  ["O segundo título italiano do Napoli veio em 1990.", "Il secondo scudetto del Napoli arrivò nel 1990.", "Napoli won their second league title in 1990."],
+  ["Passaram-se 33 anos entre o segundo e o terceiro título italiano do Napoli!", "Tra il secondo e il terzo scudetto del Napoli sono passati 33 anni!", "Thirty-three years passed between Napoli’s second and third league titles!"],
+  ["Em 2025, o Napoli conquistou seu quarto título italiano!", "Nel 2025 il Napoli ha conquistato il quarto scudetto!", "In 2025, Napoli won their fourth league title!"],
+  ["O dez na minha camisa? Uma homenagem ao Diego!", "Il dieci sulla mia maglia? Un omaggio a Diego!", "The ten on my shirt? A tribute to Diego!"],
+  ["O estádio do Napoli leva o nome de Diego Armando Maradona.", "Lo stadio del Napoli porta il nome di Diego Armando Maradona.", "Napoli’s stadium is named after Diego Armando Maradona."],
+  ["Se você me levar ao Maradona, prometo cantar por noventa minutos!", "Se mi porti al Maradona, prometto di cantare per novanta minuti!", "Take me to the Maradona and I promise to sing for ninety minutes!"],
+  ["Minha cor favorita? O azul do Napoli, claro!", "Il mio colore preferito? L’azzurro del Napoli, ovviamente!", "My favorite color? Napoli blue, of course!"],
+  ["Mais um clique e começo um canto da torcida. Forza Napoli!", "Un altro clic e parto con un coro da curva. Forza Napoli!", "One more click and I’ll start a chant. Forza Napoli!"]
 ];

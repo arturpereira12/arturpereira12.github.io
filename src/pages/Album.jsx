@@ -6,6 +6,7 @@ import AlbumLinks from "./AlbumLinks";
 import Letter from "./Letter";
 import MiniArtur from "./MiniArtur";
 import Covers from "./Covers";
+import { translations } from "./translations";
 
 const base = import.meta.env.BASE_URL;
 const chapters = [
@@ -17,6 +18,9 @@ const chapters = [
 
 export default function Album() {
   const [reaction,reactTo] = useState(null);
+  const [lang, setLang] = useState(() => Math.max(0, ["pt-BR", "it", "en"].indexOf(localStorage.getItem("mini-language"))));
+  const t = translations[lang];
+  useEffect(() => { document.documentElement.lang = ["pt-BR", "it", "en"][lang]; localStorage.setItem("mini-language", ["pt-BR", "it", "en"][lang]); }, [lang]);
   const book = useRef(null);
   useEffect(() => {
     const pages = Array.from(book.current.querySelectorAll(".al-sheet"));
@@ -55,75 +59,76 @@ export default function Album() {
   },[]);
   return (
     <main id="main" className="al-book" ref={book}>
-      <MiniArtur reaction={reaction}/>
-      <Covers reactTo={reactTo}>
+      <a className="skip-link" href="#sobre">{t.skip}</a>
+      <MiniArtur reaction={reaction} lang={lang} setLang={setLang} t={t}/>
+      <Covers reactTo={reactTo} chapters={chapters} t={t}>
           <div className="al-intro">
-            <h1>Artur <br/>Pereira</h1>
-            <p>Sou de João Pessoa. Estudo Ciência da Computação na UFPB e pesquiso visão computacional no <a href="https://aria.ci.ufpb.br/">ARIA</a>.</p>
-            <nav aria-label="Índice do álbum">
-              {chapters.map(([id,title]) => <a key={id} href={'#'+id}>{title}</a>)}
+            <h1>Artur<br/>Pereira</h1>
+            <p>{t.intro} <a href="https://aria.ci.ufpb.br/">ARIA</a>.</p>
+            <nav aria-label={t.navigation}>
+              {chapters.map(([id], i) => <a key={id} href={'#'+id}>{t.chapters[i]}</a>)}
             </nav>
           </div>
       </Covers>
       <section id="trajetoria" className="al-history">
         <div className="al-margin">
-          <h2>Por onde <br/>passei</h2>
-          <p>Da pesquisa no ARIA de volta ao meu primeiro aplicativo.</p>
-          <div className="al-tabs" aria-label="Atalhos da trajetória" style={{"--count":experiences.length+1}}>
-            {experiences.map((exp,i) => <a key={exp.company} href={"#folha-"+i} aria-label={exp.company}>{i+1}</a>)}
-            <a href={"#folha-"+experiences.length} aria-label="Formação">{experiences.length+1}</a>
+          <h2>{t.history}</h2>
+          <p>{t.historyIntro}</p>
+          <div className="al-tabs" aria-label={t.history} style={{"--count":experiences.length+1}}>
+            {experiences.map((exp,i) => <a key={exp.company} href={"#folha-"+i} aria-label={t.experiences?.[i]?.[3] || exp.company}>{i+1}</a>)}
+            <a href={"#folha-"+experiences.length} aria-label={t.education}>{experiences.length+1}</a>
           </div>
         </div>
         <div className="al-pages">
           {experiences.map((exp,i) => (
             <article className="al-sheet" id={"folha-"+i} key={exp.company}>
-              {exp.company.startsWith("TRILHA") && <img className="al-group" src={base+"trilhasonoragrupo.jpg"} alt="Grupo Trilha Sonora"/>}
-              <small>{exp.period}</small>
-              <h3>{exp.company}</h3>
-              <strong>{exp.role}</strong>
-              <p>{exp.description}</p>
-              <small>{exp.tags.join(" / ")}</small>
+              {exp.company.startsWith("TRILHA") && <img className="al-group" src={base+"trilhasonoragrupo.jpg"} alt={t.groupPhoto}/>}
+              <small>{t.experiences?.[i]?.[0] || exp.period}</small>
+              <h3>{t.experiences?.[i]?.[3] || exp.company}</h3>
+              <strong>{t.experiences?.[i]?.[1] || exp.role}</strong>
+              <p>{t.experiences?.[i]?.[2] || exp.description}</p>
+              <small>{exp.tags.map(tag => t.tags?.[tag] || tag).join(" / ")}</small>
             </article>
           ))}
           <article className="al-sheet" id={"folha-"+experiences.length}>
-            <small>Formação</small>
-            <h3>Ciência da Computação</h3>
-            <p>Universidade Federal da Paraíba<br/>Junho de 2024 a dezembro de 2027 (previsão) · GPA 8,98/10</p>
-            <h3>Data Science em Nápoles</h3>
-            <p>Estudante visitante na Università degli Studi di Napoli Federico II, de fevereiro a julho de 2027 (previsto).</p>
+            <small>{t.education}</small>
+            <h3>{t.degree}</h3>
+            <p>Universidade Federal da Paraíba<br/>{t.degreeDate}</p>
+            <h3>{t.naples}</h3>
+            <p>{t.visiting}</p>
           </article>
         </div>
       </section>
       <section id="projetos" className="al-projects">
-        <h2>Meus projetos</h2>
+        <h2>{t.projects}</h2>
         {projects.map((p,i) => (
           <article id={"obra-"+i} key={p.title} className="al-sheet">
             <figure>
-              {p.image && <img loading="lazy" src={base+p.image} alt={p.title}/>}
-              <figcaption>{p.note}</figcaption>
+              {p.image && <img loading="lazy" src={base+p.image} alt={t.projectTitles?.[i] || p.title}/>}
+              <figcaption>{t.projectData?.[i]?.[2] || p.note}</figcaption>
             </figure>
             <div>
-              <small>{p.category}</small>
-              <h3>{p.title}</h3>
-              <p>{p.description}</p>
+              <small>{t.projectData?.[i]?.[0] || p.category}</small>
+              <h3>{t.projectTitles?.[i] || p.title}</h3>
+              <p>{t.projectData?.[i]?.[1] || p.description}</p>
               <small>{p.tags.join(" / ")}</small>
-              {p.github && <a href={p.github}>Ver no GitHub ↗</a>}
+              {p.github && <a href={p.github}>{t.github} ↗</a>}
             </div>
           </article>
         ))}
       </section>
       <section id="conquistas" className="al-prizes">
-        <h2>Recortes</h2>
-        {awards.map(a => (
+        <h2>{t.awards}</h2>
+        {awards.map((a, i) => (
           <details key={a.title}>
-            <summary>{a.title} <small>{a.date}</small></summary>
-            <p>{a.source} — {a.description}</p>
+            <summary>{t.awardData?.[i]?.[0] || a.title} <small>{a.date}</small></summary>
+            <p>{t.awardData?.[i]?.[1] || a.source} — {t.awardData?.[i]?.[2] || a.description}</p>
           </details>
         ))}
       </section>
       <footer id="contato">
-        <Letter/>
-        <AlbumLinks/>
+        <Letter t={t}/>
+        <AlbumLinks t={t}/>
       </footer>
     </main>
   );
